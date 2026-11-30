@@ -26,14 +26,16 @@ def open_files(filepath, output_path, Norkyst = False):
     v_northward = ds.v_northward_0
     u_eastward = ds.u_eastward_0
     zeta = ds.zeta
+    h = ds.h 
 
     ds_monthly_s = salinity.resample(time = 'MS').mean().compute() #computing before saving to save mem 
     ds_monthly_t = temperature.resample(time = 'MS').mean().compute()
     ds_monthly_v = v_northward.resample(time = 'MS').mean().compute()
     ds_monthly_u = u_eastward.resample(time = 'MS').mean().compute()
     ds_monthly_z = zeta.resample(time = 'MS').mean().compute() 
+    ds_monthly_h = h.resample(time = 'MS').mean().compute()
 
-    ds_final_monthly = xr.merge([ds_monthly_s, ds_monthly_t, ds_monthly_u, ds_monthly_v, ds_monthly_z])
+    ds_final_monthly = xr.merge([ds_monthly_s, ds_monthly_t, ds_monthly_u, ds_monthly_v, ds_monthly_z, ds_monthly_h])
     ds_final_monthly.to_netcdf(f'{output_path}/monthly_mean.nc')
     print(f'The resampled monthly mean for all four variables is now saved to the provided output path')
 
